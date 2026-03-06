@@ -115,6 +115,11 @@
     "imported": "test",
     "importer": "/path/to/project/workspace-unfulfilled-peer-dependency/",
     "expected": "error!"
+  }, {
+    "it": "shouldn't go through PnP when an external file imports a dependency in a workspace",
+    "imported": "test",
+    "importer": "/some/external/file.js",
+    "expected": "error!"
   }]
 }, {
   "manifest": {

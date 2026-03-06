@@ -636,8 +636,11 @@ export function makeApi(runtimeState: RuntimeState, opts: MakeApiOptions): PnpAp
       const issuerLocator = findPackageLocator(issuer);
 
       // If the issuer file doesn't seem to be owned by a package managed through pnp, then we resort to using the next
-      // resolution algorithm in the chain, usually the native Node resolution one
-
+      // resolution algorithm in the chain, usually the native Node resolution one.
+      // This means that if a file outside of the Yarn workspace (e.g. /some/file.js) requires a module installed
+      // in the workspace, it won't be resolved through PnP. Native node resolution will attempt to find it and
+      // will fail if it's not installed in a traditional node_modules directory relative to the external file.
+      // PnP intentionally isolates the workspace dependencies.
       if (!issuerLocator) {
         const result = callNativeResolution(request, issuer);
 
